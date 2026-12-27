@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chibi Robot — Студия озвучки и Джарвис ИИ</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="core-badge"><span></span></div>
+        <div>
+          <h1>Chibi Robot <small>Voice Studio &amp; Jarvis</small></h1>
+          <p class="subtitle">Озвучка, снег, шапка Деда Мороза, бокс и ИИ-команды (Gemini / офлайн)</p>
+        </div>
+      </div>
+      <div class="status-pill" id="status-pill">
+        <span class="dot"></span>
+        <span id="status-text">Подключение...</span>
+      </div>
+    </header>
+
+    <section class="quick-bar">
+      <button class="btn btn-chip" data-action="wave_now">👋 Помахать</button>
+      <button class="btn btn-chip" data-action="walk_now">🚶 Прогулка</button>
+      <button class="btn btn-chip" data-action="throw_snowball">⛄ Снежок</button>
+      <button class="btn btn-chip" data-action="build_snowman">☃ Снеговик</button>
+      <button class="btn btn-chip" data-action="test_throw">🚀 Бросить за экран</button>
+      <button class="btn btn-chip btn-boxing" data-action="start_boxing">🥊 Бокс!</button>
+      <button class="btn btn-chip btn-secret" data-action="secret_huss">🤫 huss</button>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost" data-action="toggle_hat" id="btn-toggle-hat">🎅 Шапка: ВЫКЛ</button>
+      <button class="btn btn-ghost" data-action="toggle_snow" id="btn-toggle-snow">❄ Снег: ВКЛ</button>
+      <button class="btn btn-ghost" data-action="reset_snow">🧹 Сбросить</button>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="lines">🎙 Реплики и озвучка</button>
+      <button class="tab" data-tab="ai">🤖 Джарвис ИИ</button>
+      <button class="tab" data-tab="settings">⚙ Настройки и клавиши</button>
+      <button class="tab" data-tab="script">📋 Шпаргалка для записи</button>
+    </nav>
+
+    <!-- TAB 1: LINES -->
+    <main class="tab-panel active" id="tab-lines">
+      <div class="toolbar">
+        <div class="filter-group">
+          <select id="filter-event">
+            <option value="all">Все события</option>
+            <option value="startup">🚀 Запуск</option>
+            <option value="click">🖱 Клик</option>
+            <option value="hover">✨ Наведение</option>
+            <option value="walk">🚶 Прогулка</option>
+            <option value="drag">✋ Перетаскивание</option>
+            <option value="throw_flying">💨 Бросок за экран</option>
+            <option value="throw_return_1">↩ Возврат #1</option>
+            <option value="throw_return_2">↩ Возврат #2</option>
+            <option value="throw_return_3">↩ Возврат #3+</option>
+            <option value="snow_react">❄ Реакция на снег</option>
+            <option value="snowball_threat">😈 Угроза снежком</option>
+            <option value="snowball_hit">💥 Попадание снежка</option>
+            <option value="secret_huss">🤫 Секрет (huss huss huss)</option>
+            <option value="ai_open">🤖 ИИ: открытие</option>
+            <option value="ai_chat">🤖 ИИ: ответ</option>
+            <option value="ai_error">🤖 ИИ: ошибка</option>
+            <option value="boxing_start">🥊 Бокс: вызов</option>
+            <option value="boxing_punch">🥊 Бокс: удар (huss)</option>
+            <option value="boxing_lose">🥊 Бокс: поражение робота</option>
+            <option value="boxing_win">🥊 Бокс: победа робота</option>
+            <option value="custom">⭐ Пользовательские</option>
+          </select>
+          <span class="counter" id="lines-count">0 реплик</span>
+        </div>
+        <button class="btn btn-primary" id="btn-open-add">＋ Добавить реплику</button>
+      </div>
+
+      <div class="add-card hidden" id="add-card">
+        <h3>Новая реплика</h3>
+        <div class="form-grid">
+          <label>
+            <span>Текст реплики</span>
+            <input type="text" id="new-text" placeholder="Например: Ну что, сделаем перерыв?" />
+          </label>
+          <label>
+            <span>Событие (триггер)</span>
+            <select id="new-event">
+              <option value="click">🖱 Клик</option>
+              <option value="hover">✨ Наведение</option>
+              <option value="startup">🚀 Запуск</option>
+              <option value="walk">🚶 Прогулка</option>
+              <option value="drag">✋ Перетаскивание</option>
+              <option value="throw_flying">💨 Бросок за экран</option>
+              <option value="throw_return_1">↩ Возврат #1</option>
+              <option value="throw_return_2">↩ Возврат #2</option>
+              <option value="throw_return_3">↩ Возврат #3+</option>
+              <option value="snow_react">❄ Реакция на снег</option>
+              <option value="snowball_threat">😈 Угроза снежком</option>
+              <option value="snowball_hit">💥 Попадание снежка</option>
+              <option value="secret_huss">🤫 Секрет (huss huss huss)</option>
+              <option value="ai_open">🤖 ИИ: открытие</option>
+              <option value="boxing_start">🥊 Бокс: вызов</option>
+              <option value="boxing_punch">🥊 Бокс: удар (huss)</option>
+              <option value="boxing_lose">🥊 Бокс: поражение робота</option>
+              <option value="boxing_win">🥊 Бокс: победа робота</option>
+              <option value="custom">⭐ Пользовательское</option>
+            </select>
+          </label>
+          <label>
+            <span>Эмоция глаз</span>
+            <select id="new-emotion">
+              <option value="happy">😊 Happy</option>
+              <option value="smirk">😏 Smirk</option>
+              <option value="angry">😠 Angry</option>
+              <option value="wide">😲 Wide</option>
+              <option value="blink">😌 Blink</option>
+            </select>
+          </label>
+          <label>
+            <span>Анимация</span>
+            <select id="new-anim">
+              <option value="interact">interact (помахать)</option>
+              <option value="idle">idle</option>
+              <option value="walk">walk</option>
+              <option value="drag">drag</option>
+              <option value="pick_snow_and_throw">pick_snow_and_throw</option>
+              <option value="secret_huss">secret_huss</option>
+              <option value="typing">typing</option>
+              <option value="boxing_idle">boxing_idle</option>
+              <option value="boxing_punch">boxing_punch</option>
+              <option value="boxing_hit">boxing_hit</option>
+              <option value="defeat">defeat</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btn-save-new">Сохранить</button>
+          <button class="btn btn-ghost" id="btn-cancel-new">Отмена</button>
+        </div>
+      </div>
+
+      <div class="lines-list" id="lines-list"></div>
+    </main>
+
+    <!-- TAB 2: JARVIS AI -->
+    <main class="tab-panel" id="tab-ai">
+      <div class="ai-layout">
+        <div class="setting-card ai-console">
+          <div class="ai-head">
+            <h3>🤖 Командный центр (мини-Джарвис)</h3>
+            <span class="badge" id="ai-mode-badge">Офлайн (без ключа)</span>
+          </div>
+          <p class="subtitle" style="margin-bottom:12px;">Пиши команды на русском или английском — без ключа работают базовые действия Windows, а с Gemini API робот понимает свободные просьбы и общается!</p>
+
+          <div class="ai-input-row">
+            <input type="text" id="ai-input" placeholder="Например: открой ютуб, запусти стим, надень шапку, давай боксировать..." />
+            <button class="btn btn-primary" id="btn-ai-send">Выполнить</button>
+          </div>
+
+          <div class="chip-row">
+            <button class="btn btn-sm ai-chip" data-cmd="открой ютуб">YouTube</button>
+            <button class="btn btn-sm ai-chip" data-cmd="открой хром">Chrome</button>
+            <button class="btn btn-sm ai-chip" data-cmd="открой терминал">Терминал</button>
+            <button class="btn btn-sm ai-chip" data-cmd="открой стим">Steam</button>
+            <button class="btn btn-sm ai-chip" data-cmd="открой vs code">VS Code</button>
+            <button class="btn btn-sm ai-chip" data-cmd="надень шапку">🎅 Надень шапку</button>
+            <button class="btn btn-sm ai-chip" data-cmd="давай боксировать">🥊 Бокс</button>
+            <button class="btn btn-sm ai-chip" data-cmd="который час">🕐 Время</button>
+            <button class="btn btn-sm ai-chip" data-cmd="расскажи шутку">😄 Шутка</button>
+          </div>
+
+          <div class="ai-log" id="ai-log">
+            <div class="ai-msg bot">Привет! Попробуй написать «открой ютуб», «открой стим» или «вызываю на бой»!</div>
+          </div>
+        </div>
+
+        <div class="setting-card">
+          <h3>🔑 Подключение Gemini API</h3>
+          <p class="hint" style="margin-bottom:10px;">Ключ хранится <b>только локально</b> в <code>app/data/state.json</code>. Без ключа всё равно работают базовые команды!</p>
+          <label class="slider-row">
+            <span>API-ключ Gemini <b id="ai-key-status">не задан</b></span>
+            <input type="text" id="ai-key-input" placeholder="AIza... (вставь новый ключ для сохранения)" autocomplete="off" />
+          </label>
+          <label class="slider-row">
+            <span>Модель Gemini</span>
+            <select id="ai-model">
+              <option value="gemini-3.8-flash">gemini-3.8-flash (рекомендуется)</option>
+              <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (супер быстрая)</option>
+            </select>
+          </label>
+          <div class="form-actions" style="margin-bottom:14px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btn-ai-save-key">💾 Сохранить ключ</button>
+            <button class="btn btn-sm" id="btn-ai-test-key">🧪 Проверить</button>
+            <button class="btn btn-danger btn-sm" id="btn-ai-clear-key">✕ Удалить ключ</button>
+          </div>
+          <label class="slider-row">
+            <span>Шанс «Сейчас открою, пупсик!» без ключа <b id="val-ai-off-chance">50%</b></span>
+            <input type="range" id="set-ai-off-chance" min="0" max="1" step="0.05" />
+          </label>
+          <label class="slider-row">
+            <span>Шанс «Сейчас открою, пупсик!» с Gemini API <b id="val-ai-api-chance">100%</b></span>
+            <input type="range" id="set-ai-api-chance" min="0" max="1" step="0.05" />
+          </label>
+        </div>
+
+        <div class="setting-card" style="grid-column: 1 / -1;">
+          <h3>📚 Команды без API-ключа</h3>
+          <div class="cmds-grid" id="ai-commands-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: SETTINGS -->
+    <main class="tab-panel" id="tab-settings">
+      <div class="settings-grid">
+        <div class="setting-card">
+          <h3>🔊 Звук, стиль и реакции</h3>
+          <label class="slider-row">
+            <span>Громкость озвучки <b id="val-volume">85%</b></span>
+            <input type="range" id="set-volume" min="0" max="1" step="0.05" />
+          </label>
+          <label class="slider-row">
+            <span>Размер робота <b id="val-scale">100%</b></span>
+            <input type="range" id="set-scale" min="0.65" max="1.65" step="0.05" />
+          </label>
+          <label class="toggle-row">
+            <span>🎅 Шапка Деда Мороза</span>
+            <input type="checkbox" id="set-hat" />
+          </label>
+          <label class="toggle-row">
+            <span>⌨ Подглядывать и печатать на мини-клавиатуре</span>
+            <input type="checkbox" id="set-typing-peek" />
+          </label>
+          <label class="toggle-row">
+            <span>Показывать облачко с текстом</span>
+            <input type="checkbox" id="set-subtitles" />
+          </label>
+        </div>
+
+        <div class="setting-card">
+          <h3>❄ Физика снега</h3>
+          <label class="toggle-row">
+            <span>Включить снегопад и сугробы</span>
+            <input type="checkbox" id="set-snow" />
+          </label>
+          <label class="toggle-row">
+            <span>Снежные шапки поверх окон</span>
+            <input type="checkbox" id="set-winsnow" />
+          </label>
+          <label class="slider-row">
+            <span>Интенсивность снега <b id="val-intensity">75%</b></span>
+            <input type="range" id="set-intensity" min="0.05" max="1" step="0.05" />
+          </label>
+        </div>
+
+        <div class="setting-card">
+          <h3>⏱ Таймеры бездействия</h3>
+          <label class="slider-row">
+            <span>Прогулка по рабочему столу <b id="val-walk-idle">20 с</b></span>
+            <input type="range" id="set-walk-idle" min="10" max="180" step="5" />
+          </label>
+          <label class="slider-row">
+            <span>Бросок снежка в экран <b id="val-ball-idle">90 с</b></span>
+            <input type="range" id="set-ball-idle" min="25" max="600" step="5" />
+          </label>
+          <label class="slider-row">
+            <span>Шанс секретной фразы при клике <b id="val-secret">4%</b></span>
+            <input type="range" id="set-secret" min="0" max="0.25" step="0.01" />
+          </label>
+        </div>
+
+        <div class="setting-card info-card">
+          <h3>⌨ Глобальные клавиши</h3>
+          <label class="toggle-row">
+            <span>Включить клавишу отключения (<code id="lbl-hk-hide">Ctrl+F</code>)</span>
+            <input type="checkbox" id="set-enable-hide-hk" />
+          </label>
+          <div class="form-grid" style="margin-top:8px;">
+            <label>
+              <span>Запуск / показать</span>
+              <input type="text" id="set-hk-show" placeholder="CommandOrControl+M" />
+            </label>
+            <label>
+              <span>Выключить / скрыть</span>
+              <input type="text" id="set-hk-hide" placeholder="CommandOrControl+F" />
+            </label>
+          </div>
+          <p class="hint" style="color:#ffd27d; margin-bottom:8px;">⚠ Внимание: пока активен глобальный <code>Ctrl+F</code>, он перехватывает поиск в браузере и редакторах! Если мешает — поменяй на <code>CommandOrControl+Alt+F</code> или сними галочку.</p>
+          <button class="btn btn-sm btn-primary" id="btn-save-hotkeys">Сохранить клавиши</button>
+          <ul style="margin-top:12px; font-size:12.5px;">
+            <li><code>Ctrl + M</code> — показать / включить робота</li>
+            <li><code>Ctrl + F</code> — скрыть / выключить робота</li>
+            <li><code>3× ЛКМ по телу</code> / <code>Ctrl+Alt+Q</code> — быстрые запросы (YouTube, Chrome, Steam...)</li>
+            <li><code>3× ЛКМ по ядру на груди</code> / <code>Ctrl+Alt+H</code> — <b>huss huss huss</b></li>
+            <li><code>Ctrl + Alt + B</code> — начать <b>бокс</b> (в бою: <code>Пробел</code> удар, <code>Shift</code> блок, <code>Esc</code> выход)</li>
+            <li><code>Ctrl + Alt + S</code> — слепить <b>снеговика</b></li>
+            <li><b>Игра со снегом:</b> зажми ЛКМ на сугробе → слепится снежок → <b>кати влево/вправо</b>, чтобы он вырос → поставь <b>на другой снежок</b> (появится голубое кольцо) и построится снеговик! Или <b>кинь снежок в робота</b>!</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 4: SCRIPT EXPORT -->
+    <main class="tab-panel" id="tab-script">
+      <div class="script-card">
+        <div class="script-header">
+          <div>
+            <h3>Список всех реплик (включая новые неозвученные)</h3>
+            <p class="subtitle">Удобно скопировать и записать оставшиеся 8 фраз (или все сразу)</p>
+          </div>
+          <button class="btn btn-primary" id="btn-copy-script">📋 Скопировать список</button>
+        </div>
+        <pre id="script-output"></pre>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      © 2026 <b>ctMaster</b> • Chibi Robot Desktop Companion • Все права защищены
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

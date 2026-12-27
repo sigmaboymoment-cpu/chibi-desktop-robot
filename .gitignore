@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+app/node_modules/
+
+# Local private state (may contain user's Gemini API key!)
+app/data/state.json
+
+# Blender backups
+blender/*.blend1
+
+# Logs & temp files
+*.log
+_out.log
+_err.log
+_chk.log
+app/native/_*.txt
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

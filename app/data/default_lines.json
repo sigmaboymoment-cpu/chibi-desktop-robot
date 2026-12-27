@@ -1,0 +1,286 @@
+{
+  "settings": {
+    "volume": 0.85,
+    "snowEnabled": true,
+    "windowSnowEnabled": true,
+    "snowIntensity": 0.75,
+    "walkIdleSeconds": 20,
+    "snowballIdleSeconds": 45,
+    "robotScale": 1.0,
+    "showSubtitles": true,
+    "secretRandomChance": 0.04,
+    "hoverCooldownSeconds": 10,
+    "geminiApiKey": "",
+    "geminiModel": "gemini-3.8-flash",
+    "aiEnabled": true,
+    "aiOfflineOpenVoiceChance": 0.5,
+    "aiApiOpenVoiceChance": 1.0,
+    "santaHat": false,
+    "typingPeekEnabled": true,
+    "hotkeyShow": "CommandOrControl+M",
+    "hotkeyHide": "CommandOrControl+F",
+    "enableHideHotkey": true
+  },
+  "lines": [
+    {
+      "id": "startup_1",
+      "event": "startup",
+      "text": "Системы онлайн! Готов чудить на твоём рабочем столе.",
+      "emotion": "happy",
+      "animation": "interact",
+      "audio": "startup_1.mp3",
+      "builtin": true,
+      "note": "Запуск приложения"
+    },
+    {
+      "id": "startup_2",
+      "event": "startup",
+      "text": "Брр, тут уже снег пошёл? Ладно, присмотрю за тобой.",
+      "emotion": "smirk",
+      "animation": "idle",
+      "audio": "startup_2.mp3",
+      "builtin": true,
+      "note": "Альтернативный запуск"
+    },
+    {
+      "id": "click_1",
+      "event": "click",
+      "text": "Эй, аккуратнее! У меня вообще-то глянцевый хром.",
+      "emotion": "smirk",
+      "animation": "interact",
+      "audio": "click_1.mp3",
+      "builtin": true,
+      "note": "Клик по роботу"
+    },
+    {
+      "id": "click_2",
+      "event": "click",
+      "text": "Привет-привет! Чего звал?",
+      "emotion": "happy",
+      "animation": "interact",
+      "audio": "click_2.mp3",
+      "builtin": true,
+      "note": "Дружелюбный клик"
+    },
+    {
+      "id": "click_3",
+      "event": "click",
+      "text": "Опять тыкаешь? Я не кнопка, знаешь ли!",
+      "emotion": "angry",
+      "animation": "interact",
+      "audio": "click_3.mp3",
+      "builtin": true,
+      "note": "Дерзкий клик"
+    },
+    {
+      "id": "hover_1",
+      "event": "hover",
+      "text": "Щекотно же!",
+      "emotion": "happy",
+      "animation": "interact",
+      "audio": "hover_1.mp3",
+      "builtin": true,
+      "note": "Наведение курсора"
+    },
+    {
+      "id": "hover_2",
+      "event": "hover",
+      "text": "Хм? Надо что-то, или просто любуешься?",
+      "emotion": "smirk",
+      "animation": "idle",
+      "audio": "hover_2.mp3",
+      "builtin": true,
+      "note": "Наведение курсора (дерзко)"
+    },
+    {
+      "id": "walk_1",
+      "event": "walk",
+      "text": "Топ-топ. Проверяю периметр и сугробы.",
+      "emotion": "happy",
+      "animation": "walk",
+      "audio": "walk_1.mp3",
+      "builtin": true,
+      "note": "Самостоятельная прогулка"
+    },
+    {
+      "id": "walk_2",
+      "event": "walk",
+      "text": "Ладно, раз никто не работает, я прогуляюсь.",
+      "emotion": "smirk",
+      "animation": "walk",
+      "audio": "walk_2.mp3",
+      "builtin": true,
+      "note": "Прогулка при бездействии"
+    },
+    {
+      "id": "drag_1",
+      "event": "drag",
+      "text": "Э-э-эй! Поставь на место, я не курсор!",
+      "emotion": "wide",
+      "animation": "drag",
+      "audio": "drag_1.mp3",
+      "builtin": true,
+      "note": "Перетаскивание мышкой"
+    },
+    {
+      "id": "drag_2",
+      "event": "drag",
+      "text": "Ааа! У меня сейчас гироскоп закружит!",
+      "emotion": "wide",
+      "animation": "drag",
+      "audio": "drag_2.mp3",
+      "builtin": true,
+      "note": "Долгое перетаскивание"
+    },
+    {
+      "id": "snow_react_1",
+      "event": "snow_react",
+      "text": "Ого, на твоих окнах уже целые шапки снега!",
+      "emotion": "wide",
+      "animation": "idle",
+      "audio": "snow_react_1.mp3",
+      "builtin": true,
+      "note": "Когда накопилось много снега"
+    },
+    {
+      "id": "snowball_threat_1",
+      "event": "snowball_threat",
+      "text": "Сейчас ты у меня получишь...",
+      "emotion": "angry",
+      "animation": "pick_snow_and_throw",
+      "audio": "snowball_threat_1.mp3",
+      "builtin": true,
+      "note": "Угроза перед броском снежка"
+    },
+    {
+      "id": "snowball_hit_1",
+      "event": "snowball_hit",
+      "text": "Хе-хе! Прямо в экран! Нечего меня игнорировать.",
+      "emotion": "happy",
+      "animation": "idle",
+      "audio": "snowball_hit_1.mp3",
+      "builtin": true,
+      "note": "Сразу после попадания снежка"
+    },
+    {
+      "id": "secret_huss_1",
+      "event": "secret_huss",
+      "text": "huss huss huss",
+      "emotion": "smirk",
+      "animation": "secret_huss",
+      "audio": "secret_huss_1.mp3",
+      "builtin": true,
+      "note": "Секретная фраза (тройной клик по ядру / Ctrl+Alt+H / звук из YouTube Shorts)"
+    },
+    {
+      "id": "throw_flying_1",
+      "event": "throw_flying",
+      "text": "А-а-а! Куда-а-а ты меня бросаешь?!",
+      "emotion": "wide",
+      "animation": "drag",
+      "audio": "throw_flying_1.mp3",
+      "builtin": true,
+      "note": "Когда бросаешь робота за экран (крик в полёте)"
+    },
+    {
+      "id": "throw_return_1",
+      "event": "throw_return_1",
+      "text": "От меня ты не избавишься!",
+      "emotion": "smirk",
+      "animation": "interact",
+      "audio": "throw_return_1.mp3",
+      "builtin": true,
+      "note": "1-е возвращение через 5 секунд после броска"
+    },
+    {
+      "id": "throw_return_2",
+      "event": "throw_return_2",
+      "text": "Ничего у тебя не получится, пупсик! Я всегда буду рядом.",
+      "emotion": "happy",
+      "animation": "interact",
+      "audio": "throw_return_2.mp3",
+      "builtin": true,
+      "note": "2-е возвращение через 5 секунд после броска"
+    },
+    {
+      "id": "throw_return_3",
+      "event": "throw_return_3",
+      "text": "Хватит меня бросать!",
+      "emotion": "angry",
+      "animation": "interact",
+      "audio": "throw_return_3.mp3",
+      "builtin": true,
+      "note": "3-е и последующие возвращения (громко, но мило)"
+    },
+    {
+      "id": "ai_open_1",
+      "event": "ai_open",
+      "text": "Сейчас открою, пупсик!",
+      "emotion": "happy",
+      "animation": "interact",
+      "audio": "ai_open_1.mp3",
+      "builtin": true,
+      "note": "Универсальная фраза для ИИ-команд (50% без ключа / 100% с Gemini ключом)"
+    },
+    {
+      "id": "ai_chat_1",
+      "event": "ai_chat",
+      "text": "Готово! Всё сделала.",
+      "emotion": "happy",
+      "animation": "interact",
+      "audio": null,
+      "builtin": true,
+      "note": "Необязательная: когда ИИ выполняет не-открытие (время, шутка и т. д.)"
+    },
+    {
+      "id": "ai_error_1",
+      "event": "ai_error",
+      "text": "Упс, не получилось это открыть — проверь, установлено ли оно.",
+      "emotion": "wide",
+      "animation": "idle",
+      "audio": null,
+      "builtin": true,
+      "note": "Необязательная: если приложение не найдено или ошибка сети"
+    },
+    {
+      "id": "boxing_start_1",
+      "event": "boxing_start",
+      "text": "Ого, решил вызвать меня на бой? Ну держись, пупсик, я надеваю перчатки!",
+      "emotion": "smirk",
+      "animation": "boxing_idle",
+      "audio": "boxing_start_1.mp3",
+      "builtin": true,
+      "note": "Начало мини-игры бокс (вызов на бой)"
+    },
+    {
+      "id": "boxing_punch_1",
+      "event": "boxing_punch",
+      "text": "huss huss huss",
+      "emotion": "angry",
+      "animation": "boxing_punch",
+      "audio": "secret_huss_1.mp3",
+      "builtin": true,
+      "note": "Когда робот бьёт во время бокса (использует звук #15 huss huss huss!)"
+    },
+    {
+      "id": "boxing_lose_1",
+      "event": "boxing_lose",
+      "text": "Ай-ай, всё-всё, сдаюсь! У тебя тяжёлая рука, пупсик... реванш потом!",
+      "emotion": "blink",
+      "animation": "defeat",
+      "audio": "boxing_lose_1.mp3",
+      "builtin": true,
+      "note": "Поражение робота (ты выиграл!) + анимация defeat"
+    },
+    {
+      "id": "boxing_win_1",
+      "event": "boxing_win",
+      "text": "Хе-хе, нокаут! Не зря у меня титановые кулачки!",
+      "emotion": "happy",
+      "animation": "secret_huss",
+      "audio": "boxing_win_1.mp3",
+      "builtin": true,
+      "note": "Победа робота (ты проиграл)"
+    }
+  ]
+}

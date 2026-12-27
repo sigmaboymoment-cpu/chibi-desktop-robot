@@ -1,0 +1,19 @@
+{
+  "name": "chibi-desktop-robot",
+  "version": "1.0.0",
+  "description": "Interactive 3D Chibi Robot desktop companion with OS-aware snow physics and local voice studio",
+  "author": "ctMaster",
+  "license": "UNLICENSED",
+  "copyright": "Copyright © 2026 ctMaster",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-tracker": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /nologo /optimize+ /target:exe /out:native\\WinTracker.exe native\\WinTracker.cs"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}
